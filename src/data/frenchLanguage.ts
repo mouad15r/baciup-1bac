@@ -1,4 +1,22 @@
-import type { Lesson, SubjectUnit } from '../types/curriculum';
+import type { Lesson, LessonReference, SubjectUnit } from '../types/curriculum';
+
+const FR_REFS: LessonReference[] = [
+  {
+    title: 'AlloSchool — Français 1er BAC (3 œuvres & examens)',
+    source: 'AlloSchool',
+    url: 'https://www.alloschool.com/category/1ere-bac-maroc',
+  },
+  {
+    title: '9rayti.com — Fiches de lecture & sujets corrigés 1BAC',
+    source: '9rayti.com',
+    url: 'https://www.9rayti.com/',
+  },
+  {
+    title: 'Scola.ma — Cours et examens régionaux 1BAC',
+    source: 'Scola.ma',
+    url: 'https://scola.ma/',
+  },
+];
 
 export const FRENCH_UNITS: SubjectUnit[] = [
   {
@@ -31,7 +49,7 @@ export const FRENCH_LESSONS: Lesson[] = [
       {
         heading: 'Fiche d’identité de l’œuvre',
         bullets: [
-          'Auteur : Ahmed Sefrioui (écrivain marocain d’expression française).',
+          'Auteur : Ahmed Sefrioui (écrivain marocain d’expression française, 1915–2004).',
           'Genre : Roman autobiographique (narrateur = personnage principal à la 1re personne « je »).',
           'Lieu & époque : Dar Chouafa à Fès, années 1920.',
           'Symbole clé : La boîte pleine d’objets ordinaires qui représente le refuge imaginaire face à la solitude.',
@@ -63,6 +81,43 @@ export const FRENCH_LESSONS: Lesson[] = [
       { term: 'Dar Chouafa', definition: 'La maison partagée par plusieurs familles à Fès.' },
     ],
     examTip: 'Ne confonds jamais le narrateur enfant (qui vit les scènes) et le narrateur adulte (qui commente avec recul et ironie douce).',
+    references: FR_REFS,
+  },
+  {
+    id: 'fr-boite-chapitres',
+    subjectId: 'french',
+    unitId: 'fr-oeuvres',
+    title: 'La Boîte à Merveilles — Résumé des 12 chapitres',
+    subtitle: 'Repères rapides pour situer l’extrait',
+    readMinutes: 5,
+    summary:
+      'Pour réussir la première question de l’examen régional (« Situer le passage »), mémorise la progression des événements de l’hiver jusqu’à l’été.',
+    sections: [
+      {
+        heading: 'Chapitres 1 à 6 (Hiver & Printemps)',
+        bullets: [
+          'Ch. 1 : Présentation de Dar Chouafa, de la solitude de Sidi Mohammed et du bain maure.',
+          'Ch. 2–3 : Visite au sanctuaire de Sidi Ali Boughaleb; disparition puis retour de Zineb.',
+          'Ch. 4 : Visite chez Lalla Aïcha; le mari de cette dernière a été escroqué par son associé Abdelkader.',
+          'Ch. 5–6 : Mort du coiffeur Sidi Mohammed ben Tahar; préparatifs joyeux de l’Achoura au msid.',
+        ],
+      },
+      {
+        heading: 'Chapitres 7 à 12 (Achoura, crise & retour)',
+        bullets: [
+          'Ch. 7 : Fête de l’Achoura et fierté de l’enfant.',
+          'Ch. 8 : Achat de bracelets; le père perd tout son capital au souk des bijoutiers.',
+          'Ch. 9 : Départ du père travailler aux moissons; profonde tristesse à la maison.',
+          'Ch. 10–12 : Visite chez Sidi El Arafi, retour du père (soulagement) et ouverture finale sur la boîte.',
+        ],
+      },
+    ],
+    glossary: [
+      { term: 'Achoura', definition: 'Fête religieuse et populaire très joyeuse au msid et dans la médina.' },
+      { term: 'Sidi El Arafi', definition: 'Voyant aveugle sage qui rassure Lalla Zoubida.' },
+    ],
+    examTip: 'Dans « Situer le passage », donne toujours : le titre, l’auteur, l’événement juste avant et l’événement principal de l’extrait.',
+    references: FR_REFS,
   },
   {
     id: 'fr-antigone',
@@ -84,12 +139,12 @@ export const FRENCH_LESSONS: Lesson[] = [
         ],
       },
       {
-        heading: 'Conflit central : Antigone vs Créon',
+        heading: 'Conflit central & dénouement',
         bullets: [
           'Antigone : incarne l’idéal, la révolte, la pureté et le refus du compromis.',
           'Créon : incarne le pragmatisme politique, la raison d’État et le devoir de gouverner.',
-          'Ismène : sœur prudente qui tente d’abord de dissuader Antigone.',
-          'Hémon : fils de Créon et fiancé d’Antigone.',
+          'Ismène : sœur prudente qui tente d’abord de dissuader Antigone, puis accepte de la suivre.',
+          'Fin tragique : Antigone se pend, Hémon se suicide, puis la reine Eurydice se donne la mort.',
         ],
         highlight: 'La tragédie moderne annonce dès le Prologue le destin inévitable des personnages.',
       },
@@ -100,6 +155,7 @@ export const FRENCH_LESSONS: Lesson[] = [
       { term: 'Prologue', definition: 'Personnage qui présente les héros et la fatalité au début de la pièce.' },
     ],
     examTip: 'Dans le face-à-face Antigone / Créon, identifie toujours le registre pathétique et les arguments opposés (loi divine/morale vs loi humaine/politique).',
+    references: FR_REFS,
   },
   {
     id: 'fr-dernier-jour',
@@ -122,7 +178,7 @@ export const FRENCH_LESSONS: Lesson[] = [
       {
         heading: 'Lieux et progression psychologique',
         bullets: [
-          'Bicêtre : attente, souvenir de l’angoisse, ferrage des forçats.',
+          'Bicêtre : attente, souvenir de l’angoisse, ferrage des forçats, chanson de la jeune fille.',
           'La Conciergerie : visite déchirante de sa petite fille Marie (qui ne le reconnaît plus).',
           'L’Hôtel de Ville : ultime espoir de grâce royale avant l’échafaud place de Grève.',
         ],
@@ -135,6 +191,7 @@ export const FRENCH_LESSONS: Lesson[] = [
       { term: 'La grâce', definition: 'Décision du roi annulant ou réduisant la peine de mort.' },
     ],
     examTip: 'Pour la production écrite, mémorise 2 arguments pour et 2 arguments contre la peine de mort (irréversibilité, erreur judiciaire, dignité humaine vs dissuasion).',
+    references: FR_REFS,
   },
   {
     id: 'fr-figures-style',
@@ -170,6 +227,41 @@ export const FRENCH_LESSONS: Lesson[] = [
       { term: 'Comparé', definition: 'L’élément réel dont on parle.' },
     ],
     examTip: 'Si tu vois « comme », « tel que » ou « pareil à », c’est une comparaison; s’il n’y a aucun outil, vérifie métaphore ou personnification.',
+    references: FR_REFS,
+  },
+  {
+    id: 'fr-discours-rapporte',
+    subjectId: 'french',
+    unitId: 'fr-langue',
+    title: 'Le Discours Rapporté (Direct / Indirect)',
+    subtitle: 'Langue — Concordance des temps',
+    readMinutes: 4,
+    summary:
+      'Transformer une phrase du discours direct au discours indirect est l’un des exercices les plus fréquents à l’examen régional.',
+    sections: [
+      {
+        heading: 'Verbe introducteur au passé : changements de temps',
+        bullets: [
+          'Présent → Imparfait (« je viens » → qu’il venait).',
+          'Passé composé → Plus-que-parfait (« j’ai lu » → qu’il avait lu).',
+          'Futur simple → Conditionnel présent (« je partirai » → qu’il partirait).',
+          'Impératif → de + infinitif (« Viens ! » → lui ordonna de venir).',
+        ],
+      },
+      {
+        heading: 'Indicateurs de temps et de lieu',
+        bullets: [
+          'Aujourd’hui → ce jour-là | Hier → la veille | Demain → le lendemain.',
+          'Ici → là | Maintenant → alors / à ce moment-là.',
+        ],
+      },
+    ],
+    glossary: [
+      { term: 'Verbe introducteur', definition: 'Verbe comme dire, déclarer, demander qui introduit les paroles.' },
+      { term: 'Concordance des temps', definition: 'Adaptation obligatoire des temps verbaux quand le verbe introducteur est au passé.' },
+    ],
+    examTip: 'Vérifie toujours 4 éléments dans ta transformation : les pronoms, les temps, les adverbes de temps/lieu, et la ponctuation.',
+    references: FR_REFS,
   },
   {
     id: 'fr-production-ecrite',
@@ -204,5 +296,6 @@ export const FRENCH_LESSONS: Lesson[] = [
       { term: 'Connecteur logique', definition: 'Mot ou expression qui relie les idées entre elles.' },
     ],
     examTip: 'Évite les phrases trop longues : mieux vaut des phrases courtes, justes et ponctuées que des phrases compliquées pleines d’erreurs.',
+    references: FR_REFS,
   },
 ];

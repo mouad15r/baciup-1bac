@@ -13,6 +13,12 @@ export interface LessonSection {
   highlight?: string;
 }
 
+export interface LessonReference {
+  title: string;
+  source: 'AlloSchool' | '9rayti.com' | 'Scola.ma' | 'Moutamadris';
+  url: string;
+}
+
 export interface Lesson {
   id: string;
   subjectId: SubjectId;
@@ -24,6 +30,7 @@ export interface Lesson {
   sections: LessonSection[];
   glossary: GlossaryTerm[];
   examTip: string;
+  references?: LessonReference[];
 }
 
 export interface SubjectUnit {

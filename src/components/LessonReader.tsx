@@ -2,7 +2,9 @@ import React from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  BookMarked,
   CheckCircle2,
+  ExternalLink,
   Lightbulb,
   Sparkles,
   Zap,
@@ -160,6 +162,35 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
             </p>
           </div>
         </div>
+
+        {/* External References */}
+        {lesson.references && lesson.references.length > 0 && (
+          <section className="rounded-3xl border-2 border-slate-200 bg-white p-4 shadow-card">
+            <h2 className="flex items-center gap-2 text-sm font-black text-slate-900">
+              <BookMarked className="h-4 w-4 text-sky-600" />
+              {isRtl ? 'المصادر والمراجع للتحميل والمراجعة' : 'Références & ressources externes'}
+            </h2>
+            <div className="mt-2.5 space-y-2">
+              {lesson.references.map((ref, rIdx) => (
+                <a
+                  key={rIdx}
+                  href={ref.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-2.5 rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2.5 transition-colors hover:border-sky-300 hover:bg-sky-50"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-extrabold text-slate-800">
+                      {ref.title}
+                    </p>
+                    <p className="text-[10px] font-bold text-sky-700">{ref.source}</p>
+                  </div>
+                  <ExternalLink className="h-4 w-4 shrink-0 text-slate-400" />
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Actions */}
         <div className="space-y-2.5 pt-1">
